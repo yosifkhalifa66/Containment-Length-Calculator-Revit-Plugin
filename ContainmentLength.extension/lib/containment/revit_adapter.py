@@ -92,7 +92,7 @@ def is_straight_element(element):
 
 
 def resolve_project_unit(doc):
-    """Return m/mm/ft/in/ft_in matching the project length units.
+    """Return m/cm/mm/ft/in/ft_in/yd matching the project length units.
 
     Supports the Revit 2022+ ForgeTypeId API and the older UnitType API.
     Falls back to meters when the project unit cannot be read.

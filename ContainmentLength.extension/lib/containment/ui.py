@@ -34,10 +34,12 @@ TITLE = "Containment Length Calculator"
 UNIT_CHOICES = (
     ("project", "Project units"),
     ("m", "Meters (m)"),
+    ("cm", "Centimeters (cm)"),
     ("mm", "Millimeters (mm)"),
     ("ft", "Feet (ft)"),
     ("in", "Inches (in)"),
-    ("ft_in", 'Feet & inches'),
+    ("ft_in", "Feet & inches"),
+    ("yd", "Yards (yd)"),
 )
 
 MODE_CHOICES = (
@@ -147,13 +149,17 @@ class CalculatorForm(Form):
         self.routes_tab = self._new_tab("Routes")
         self.elements_tab = self._new_tab("Elements")
         self.report_tab = self._new_tab("Report")
+        self.diagnostics_tab = self._new_tab("Diagnostics")
         self.settings_tab = self._new_tab("Settings")
+        self.about_tab = self._new_tab("About / Help")
 
         self._build_summary_tab()
         self._build_routes_tab()
         self._build_elements_tab()
         self._build_report_tab()
+        self._build_diagnostics_tab()
         self._build_settings_tab()
+        self._build_about_tab()
 
         # -- bottom bar -------------------------------------------------
         self.status_label = Label()
@@ -227,6 +233,28 @@ class CalculatorForm(Form):
         self.hv_value.Size = Size(560, 22)
         page.Controls.Add(self.hv_value)
 
+        self.copy_total_btn = Button()
+        self.copy_total_btn.Text = "Copy Total"
+        self.copy_total_btn.Font = Font("Segoe UI", 9, FontStyle.Bold)
+        self.copy_total_btn.Size = Size(150, 32)
+        self.copy_total_btn.Location = Point(page.Width - 178, 40)
+        self.copy_total_btn.BackColor = self.BLUE
+        self.copy_total_btn.ForeColor = Color.White
+        self.copy_total_btn.FlatStyle = FlatStyle.Flat
+        self.copy_total_btn.FlatAppearance.BorderSize = 0
+        self.copy_total_btn.Anchor = AnchorStyles.Top | AnchorStyles.Right
+        self.copy_total_btn.Click += self._on_copy_total
+        page.Controls.Add(self.copy_total_btn)
+
+        self.copy_summary_btn = Button()
+        self.copy_summary_btn.Text = "Copy Summary"
+        self.copy_summary_btn.Font = Font("Segoe UI", 9)
+        self.copy_summary_btn.Size = Size(150, 32)
+        self.copy_summary_btn.Location = Point(page.Width - 178, 78)
+        self.copy_summary_btn.Anchor = AnchorStyles.Top | AnchorStyles.Right
+        self.copy_summary_btn.Click += self._on_copy_summary
+        page.Controls.Add(self.copy_summary_btn)
+
         counts = GroupBox()
         counts.Text = "  Contents  "
         counts.Font = Font("Segoe UI", 9, FontStyle.Bold)
@@ -299,7 +327,7 @@ class CalculatorForm(Form):
         self.notes_box.ScrollBars = ScrollBars.Vertical
         self.notes_box.BackColor = self.LIGHT_BG
         self.notes_box.Location = Point(24, 318)
-        self.notes_box.Size = Size(806, 190)
+        self.notes_box.Size = Size(806, self.tabs.Height - 360)
         self.notes_box.Anchor = (
             AnchorStyles.Top | AnchorStyles.Left
             | AnchorStyles.Right | AnchorStyles.Bottom
@@ -434,6 +462,77 @@ class CalculatorForm(Form):
         save_btn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left
         save_btn.Click += self._on_save_report
         page.Controls.Add(save_btn)
+
+    # -- Diagnostics ----------------------------------------------------
+    def _build_diagnostics_tab(self):
+        page = self.diagnostics_tab
+
+        self.diagnostics_summary = Label()
+        self.diagnostics_summary.Text = ""
+        self.diagnostics_summary.Location = Point(12, 12)
+        self.diagnostics_summary.Size = Size(820, 20)
+        self.diagnostics_summary.ForeColor = Color.Gray
+        self.diagnostics_summary.Anchor = (
+            AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
+        )
+        page.Controls.Add(self.diagnostics_summary)
+
+        self.diagnostics_list = ListView()
+        self.diagnostics_list.View = View.Details
+        self.diagnostics_list.FullRowSelect = True
+        self.diagnostics_list.GridLines = True
+        self.diagnostics_list.MultiSelect = False
+        self.diagnostics_list.HideSelection = False
+        self.diagnostics_list.Location = Point(10, 38)
+        self.diagnostics_list.Size = Size(830, page.Height - 90)
+        self.diagnostics_list.Anchor = (
+            AnchorStyles.Top | AnchorStyles.Left
+            | AnchorStyles.Right | AnchorStyles.Bottom
+        )
+        _add_column(self.diagnostics_list, "Severity", 80)
+        _add_column(self.diagnostics_list, "Route", 90)
+        _add_column(self.diagnostics_list, "Element", 80, True)
+        _add_column(self.diagnostics_list, "Code", 150)
+        _add_column(self.diagnostics_list, "Message", 400)
+        page.Controls.Add(self.diagnostics_list)
+
+        copy_btn = Button()
+        copy_btn.Text = "Copy Diagnostics"
+        copy_btn.Font = Font("Segoe UI", 9)
+        copy_btn.Size = Size(160, 32)
+        copy_btn.Location = Point(10, page.Height - 44)
+        copy_btn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left
+        copy_btn.Click += self._on_copy_diagnostics
+        page.Controls.Add(copy_btn)
+
+    # -- About / Help ---------------------------------------------------
+    def _build_about_tab(self):
+        page = self.about_tab
+
+        self.about_box = TextBox()
+        self.about_box.Multiline = True
+        self.about_box.ReadOnly = True
+        self.about_box.ScrollBars = ScrollBars.Vertical
+        self.about_box.WordWrap = True
+        self.about_box.Font = Font("Segoe UI", 9)
+        self.about_box.BackColor = self.LIGHT_BG
+        self.about_box.Location = Point(10, 10)
+        self.about_box.Size = Size(830, page.Height - 62)
+        self.about_box.Anchor = (
+            AnchorStyles.Top | AnchorStyles.Left
+            | AnchorStyles.Right | AnchorStyles.Bottom
+        )
+        self.about_box.Text = export.about_text()
+        page.Controls.Add(self.about_box)
+
+        link_btn = Button()
+        link_btn.Text = "Open Project Page"
+        link_btn.Font = Font("Segoe UI", 9)
+        link_btn.Size = Size(170, 32)
+        link_btn.Location = Point(10, page.Height - 44)
+        link_btn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left
+        link_btn.Click += self._on_open_project_page
+        page.Controls.Add(link_btn)
 
     # -- Settings -------------------------------------------------------
     def _build_settings_tab(self):
@@ -622,7 +721,7 @@ class CalculatorForm(Form):
                 resolved = self.unit_resolver()
             except Exception:
                 resolved = None
-        if resolved not in ("m", "mm", "ft", "in", "ft_in"):
+        if resolved not in ("m", "cm", "mm", "ft", "in", "ft_in", "yd"):
             resolved = "m"
         self._resolved_unit_cache = resolved
         return resolved
@@ -727,6 +826,7 @@ class CalculatorForm(Form):
         self._refresh_filter()
         self._refresh_elements()
         self._refresh_report()
+        self._refresh_diagnostics()
         self.settings_status.Text = ""
         self._set_status(
             "{} route(s), {} element(s), {} warning(s), {} error(s).".format(
@@ -935,6 +1035,44 @@ class CalculatorForm(Form):
             precision=self._precision(),
         )
 
+    def _refresh_diagnostics(self):
+        self.diagnostics_summary.Text = (
+            "{} warning(s), {} error(s) across {} route(s).".format(
+                self.report.warning_count,
+                self.report.error_count,
+                self.report.route_count,
+            )
+        )
+        if self.report.error_count:
+            self.diagnostics_summary.ForeColor = self.RED
+        elif self.report.warning_count:
+            self.diagnostics_summary.ForeColor = self.AMBER
+        else:
+            self.diagnostics_summary.ForeColor = self.GREEN
+
+        labels = dict(
+            (route.route_id, route.label) for route in self.report.routes
+        )
+        self.diagnostics_list.BeginUpdate()
+        try:
+            self.diagnostics_list.Items.Clear()
+            for warning in self.report.warnings:
+                item = ListViewItem(str(warning.severity).upper())
+                item.SubItems.Add(labels.get(warning.route_id, ""))
+                item.SubItems.Add(
+                    str(warning.element_id)
+                    if warning.element_id is not None else ""
+                )
+                item.SubItems.Add(warning.code)
+                item.SubItems.Add(warning.message)
+                if warning.severity == models.SEVERITY_ERROR:
+                    item.ForeColor = self.RED
+                else:
+                    item.ForeColor = self.AMBER
+                self.diagnostics_list.Items.Add(item)
+        finally:
+            self.diagnostics_list.EndUpdate()
+
     def _set_status(self, text):
         self.status_label.Text = text
 
@@ -991,6 +1129,60 @@ class CalculatorForm(Form):
         except Exception as ex:
             show_warning(
                 "Could not copy the report to the clipboard.\n\n{}".format(ex)
+            )
+
+    def _on_copy_total(self, sender, args):
+        text = self._fmt(self.report.total_ft)
+        try:
+            Clipboard.SetText(text)
+            self._set_status("Total length copied: {}".format(text))
+        except Exception as ex:
+            show_warning(
+                "Could not copy the total length.\n\n{}".format(ex)
+            )
+
+    def _on_copy_summary(self, sender, args):
+        lines = [
+            "Total: {}".format(self._fmt(self.report.total_ft)),
+            "Horizontal: {}".format(self._fmt(self.report.horiz_ft)),
+            "Vertical: {}".format(self._fmt(self.report.vert_ft)),
+            "Routes: {}".format(self.report.route_count),
+        ]
+        if self.report.design_allowance_pct:
+            lines.append("Design total (+{}%): {}".format(
+                self.report.design_allowance_pct,
+                self._fmt(self.report.design_total_ft),
+            ))
+        try:
+            Clipboard.SetText("\r\n".join(lines))
+            self._set_status("Length summary copied to the clipboard.")
+        except Exception as ex:
+            show_warning(
+                "Could not copy the summary.\n\n{}".format(ex)
+            )
+
+    def _on_copy_diagnostics(self, sender, args):
+        try:
+            Clipboard.SetText(export.diagnostics_text(self.report))
+            self._set_status("Diagnostics copied to the clipboard.")
+        except Exception as ex:
+            show_warning(
+                "Could not copy the diagnostics.\n\n{}".format(ex)
+            )
+
+    def _on_open_project_page(self, sender, args):
+        url = (
+            "https://github.com/yosifkhalifa66/"
+            "Containment-Length-Calculator-Revit-Plugin"
+        )
+        try:
+            from System.Diagnostics import Process, ProcessStartInfo
+            start_info = ProcessStartInfo(url)
+            start_info.UseShellExecute = True
+            Process.Start(start_info)
+        except Exception as ex:
+            show_warning(
+                "Could not open the project page.\n\n{}\n\n{}".format(url, ex)
             )
 
     def _on_save_report(self, sender, args):

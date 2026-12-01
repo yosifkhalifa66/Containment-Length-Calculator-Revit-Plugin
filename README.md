@@ -17,9 +17,10 @@ A **pyRevit** extension for Autodesk Revit that calculates route lengths of sele
 - **Route-aware fittings** — bridge fittings use the pair of ports that actually carries the route; tees and crosses raise an ambiguity warning
 - **End-fitting option** — optionally include two-port fittings at the ends of the selected run
 - **Fitting and design allowances** — apply a percentage to fitting lengths and/or route totals
-- **Project units, meters, millimeters, feet, inches, or feet-and-inches**
-- **Tabbed results window** — Summary, Routes, Elements, Report, and Settings
+- **Project units, meters, centimeters, millimeters, feet, inches, feet-and-inches, or yards**
+- **Tabbed results window** — Summary, Routes, Elements, Report, Diagnostics, Settings, and About / Help
 - **Per-element diagnostics** — one bad element no longer aborts the whole calculation
+- **Copy total or summary** — one click copies just the total length or a compact total/H/V block for pasting into a spreadsheet
 - **Text report** — copy to the clipboard or save as a `.txt` file
 - **Dark theme icon** included for the Revit dark UI
 
@@ -29,11 +30,13 @@ A **pyRevit** extension for Autodesk Revit that calculates route lengths of sele
 2. **Click** the **Calculate Length** button in the **Containment** ribbon tab
 3. The plugin builds a connector graph, finds route fittings, and splits the selection into connected routes
 4. **Review** the tabs:
-   - **Summary** — grand totals, contents, status, and warnings
+   - **Summary** — grand totals, contents, status, and warnings; copy just the total or a compact summary
    - **Routes** — one row per connected route; double-click a route to filter the Elements tab
    - **Elements** — every processed element with length, direction components, source, and status
    - **Report** — plain-text report for copying or saving
+   - **Diagnostics** — every warning and error with its route, element, and code
    - **Settings** — scope, end fittings, allowances, and decimal precision
+   - **About / Help** — version, usage, scope rules, units, and calculation methods
 
 ### Route scope
 
@@ -131,7 +134,7 @@ The curve length is used when both a curve and a Length parameter exist and they
 
 ### Units
 
-Lengths are stored in Revit's internal feet. Display conversion supports meters, millimeters, feet, inches, and feet-and-inches. **Project units** reads the length unit from the active Revit project.
+Lengths are stored in Revit's internal feet. Display conversion supports meters, centimeters, millimeters, feet, inches, feet-and-inches, and yards. **Project units** reads the length unit from the active Revit project.
 
 ### Error handling
 

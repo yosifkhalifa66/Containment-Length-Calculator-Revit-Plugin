@@ -11,14 +11,18 @@ from containment import units
 class UnitsTest(unittest.TestCase):
     def test_conversions(self):
         self.assertAlmostEqual(units.convert_from_feet(1.0, "m"), 0.3048)
+        self.assertAlmostEqual(units.convert_from_feet(1.0, "cm"), 30.48)
         self.assertAlmostEqual(units.convert_from_feet(1.0, "mm"), 304.8)
         self.assertAlmostEqual(units.convert_from_feet(1.0, "ft"), 1.0)
         self.assertAlmostEqual(units.convert_from_feet(1.0, "in"), 12.0)
+        self.assertAlmostEqual(units.convert_from_feet(3.0, "yd"), 1.0)
 
     def test_standard_formatting(self):
         self.assertEqual(units.format_length(1.0, "m"), "0.305 m")
+        self.assertEqual(units.format_length(1.0, "cm"), "30.5 cm")
         self.assertEqual(units.format_length(1.0, "mm"), "305 mm")
         self.assertEqual(units.format_length(1.0, "ft"), "1.0000 ft")
+        self.assertEqual(units.format_length(3.0, "yd"), "1.000 yd")
         self.assertEqual(
             units.format_length(1.23456, "m", precision=2), "0.38 m"
         )
@@ -49,6 +53,12 @@ class UnitsTest(unittest.TestCase):
         )
         self.assertEqual(
             units.map_forge_unit_type_id(
+                "autodesk.unit.unit:centimeters-1.0.0"
+            ),
+            "cm",
+        )
+        self.assertEqual(
+            units.map_forge_unit_type_id(
                 "autodesk.unit.unit:meters-1.0.0"
             ),
             "m",
@@ -74,6 +84,9 @@ class UnitsTest(unittest.TestCase):
         )
         self.assertEqual(
             units.map_display_unit_name("DUT_METERS_CENTIMETERS"), "m"
+        )
+        self.assertEqual(
+            units.map_display_unit_name("DUT_CENTIMETERS"), "cm"
         )
         self.assertEqual(
             units.map_display_unit_name("DUT_FEET_FRACTIONAL_INCHES"),

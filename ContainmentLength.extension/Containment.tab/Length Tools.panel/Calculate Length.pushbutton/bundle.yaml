@@ -9,10 +9,10 @@ tooltip: >-
   1. Select conduits, cable trays, and/or fittings in the model
   2. Click this button
   3. Connected fittings are auto-detected and grouped into routes
-  4. Review Summary, Routes, Elements, and Report tabs
+  4. Review Summary, Routes, Elements, Report, Diagnostics, and About tabs
 
-  Choose selected-route or full-network scope in Settings. Route results can
-  be copied to the clipboard or saved as a text report.
+  Choose selected-route or full-network scope in Settings. Copy just the
+  total, copy a compact summary, or save the full text report.
 author: Yosif Khalifa
 help_url: https://github.com/yosifkhalifa66/Containment-Length-Calculator-Revit-Plugin
 min_revit_version: 2020

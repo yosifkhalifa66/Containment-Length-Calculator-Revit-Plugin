@@ -54,9 +54,39 @@ class ExportTest(unittest.TestCase):
         self.assertIn("Route 1:", text)
         self.assertIn("Route 2:", text)
 
+    def test_report_uses_centimeters(self):
+        text = export.report_text(make_report(), unit="cm", precision=1)
+        self.assertIn("304.8 cm", text)
+
     def test_warnings_text_without_warnings(self):
         text = export.warnings_text(make_report())
         self.assertIn("No warnings", text)
+
+    def test_diagnostics_text_without_warnings(self):
+        text = export.diagnostics_text(make_report())
+        self.assertIn("WARNINGS & DIAGNOSTICS", text)
+        self.assertIn("No warnings or errors.", text)
+
+    def test_diagnostics_lists_warning_codes(self):
+        report = models.Report(mode="selected")
+        report.add_warning(models.WarningRecord(
+            "unknown_direction",
+            "Direction could not be determined.",
+            element_id=7,
+            route_id=1,
+            severity=models.SEVERITY_WARNING,
+        ))
+        text = export.diagnostics_text(report)
+        self.assertIn("Warnings: 1", text)
+        self.assertIn("unknown_direction", text)
+        self.assertIn("Element 7", text)
+
+    def test_about_text(self):
+        text = export.about_text()
+        self.assertIn("CONTAINMENT LENGTH CALCULATOR", text)
+        self.assertIn("centimeters (cm)", text)
+        self.assertIn("yards (yd)", text)
+        self.assertIn("PROJECT PAGE", text)
 
     def test_route_details(self):
         report = make_report()

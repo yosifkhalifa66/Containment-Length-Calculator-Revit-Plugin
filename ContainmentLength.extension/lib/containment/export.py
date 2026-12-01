@@ -179,6 +179,78 @@ def warnings_text(report):
     return "\r\n".join(lines)
 
 
+def diagnostics_text(report):
+    """Return a detailed diagnostics block for the Diagnostics tab."""
+    lines = [
+        "WARNINGS & DIAGNOSTICS",
+        LINE,
+        "Scope:    {}".format(MODE_LABELS.get(report.mode, report.mode)),
+        "Routes:   {}".format(report.route_count),
+        "Elements: {}".format(report.processed_count),
+        "Warnings: {}".format(report.warning_count),
+        "Errors:   {}".format(report.error_count),
+        "",
+    ]
+    if not report.warnings:
+        lines.append("No warnings or errors.")
+        return "\r\n".join(lines)
+
+    routes = _route_map(report)
+    for warning in report.warnings:
+        target = _warning_target(warning, routes)
+        prefix = "[{}]".format(warning.severity)
+        if target:
+            prefix += " {}".format(target)
+        lines.append("{} {}: {}".format(
+            prefix, warning.code, warning.message
+        ))
+    return "\r\n".join(lines)
+
+
+def about_text():
+    """Return the About / Help tab contents."""
+    lines = [
+        "CONTAINMENT LENGTH CALCULATOR",
+        "Version {}".format(__version__),
+        LINE,
+        "",
+        "WHAT IT DOES",
+        "Calculates route lengths for selected conduits, cable trays, and",
+        "their fittings, with horizontal and vertical breakdowns for cable",
+        "voltage-drop and short-circuit calculations.",
+        "",
+        "HOW TO USE",
+        "1. Select conduits, cable trays, and/or fittings in the model.",
+        "2. Run Calculate Length from the Containment ribbon tab.",
+        "3. Review the Summary, Routes, Elements, Report, and Diagnostics",
+        "   tabs; Settings and About / Help hold the options and reference.",
+        "4. Change scope or allowances in Settings, then Apply & Recalculate.",
+        "",
+        "ROUTE SCOPE",
+        "- Selected route + bridging fittings: the selection plus fittings",
+        "  that connect it. Two-port end fittings are optional. Branches",
+        "  through a tee or cross are excluded.",
+        "- Full connected network: every branch reachable through fittings.",
+        "",
+        "UNITS",
+        "Project units, meters (m), centimeters (cm), millimeters (mm),",
+        "feet (ft), inches (in), feet-and-inches (ft-in), and yards (yd).",
+        "",
+        "CALCULATION METHODS",
+        "- Location curve for straight containment.",
+        "- Built-in length parameters, independent of UI language.",
+        "- Connector distances for fittings, using the route port pair.",
+        "",
+        "REQUIREMENTS",
+        "Revit 2020 or later with pyRevit 4.x or later.",
+        "No additional Python packages are required.",
+        "",
+        "PROJECT PAGE",
+        "https://github.com/yosifkhalifa66/Containment-Length-Calculator-Revit-Plugin",
+    ]
+    return "\r\n".join(lines)
+
+
 def route_details_text(route, unit="m", precision=None, mode="selected"):
     """Return the details shown when a route is selected."""
     lines = [

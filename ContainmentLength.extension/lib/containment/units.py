@@ -8,24 +8,30 @@ and only converts when a value is displayed or exported.
 from __future__ import absolute_import
 
 FEET_TO_METERS = 0.3048
+FEET_TO_CENTIMETERS = 30.48
 FEET_TO_MILLIMETERS = 304.8
 FEET_TO_INCHES = 12.0
+FEET_TO_YARDS = 1.0 / 3.0
 
 DEFAULT_PRECISION = {
     "m": 3,
+    "cm": 1,
     "mm": 0,
     "ft": 4,
     "in": 2,
     "ft_in": 0,
+    "yd": 3,
 }
 
-VALID_UNITS = ("m", "mm", "ft", "in", "ft_in", "project")
+VALID_UNITS = ("m", "cm", "mm", "ft", "in", "ft_in", "yd", "project")
 
 
 def convert_from_feet(feet, unit):
     """Convert a value in feet to the requested display unit."""
     if unit in ("m", "project"):
         return float(feet) * FEET_TO_METERS
+    if unit == "cm":
+        return float(feet) * FEET_TO_CENTIMETERS
     if unit == "mm":
         return float(feet) * FEET_TO_MILLIMETERS
     if unit == "ft":
@@ -34,6 +40,8 @@ def convert_from_feet(feet, unit):
         return float(feet) * FEET_TO_INCHES
     if unit == "ft_in":
         return float(feet)
+    if unit == "yd":
+        return float(feet) * FEET_TO_YARDS
     raise ValueError("Unsupported length unit: {}".format(unit))
 
 
@@ -111,12 +119,16 @@ def format_length(feet, unit="m", precision=None):
         return "{} m".format(text)
     if unit == "m":
         return "{} m".format(text)
+    if unit == "cm":
+        return "{} cm".format(text)
     if unit == "mm":
         return "{} mm".format(text)
     if unit == "ft":
         return "{} ft".format(text)
     if unit == "in":
         return "{} in".format(text)
+    if unit == "yd":
+        return "{} yd".format(text)
     return text
 
 
@@ -127,12 +139,16 @@ def unit_label(unit):
         return "Project units"
     if unit == "m":
         return "Meters (m)"
+    if unit == "cm":
+        return "Centimeters (cm)"
     if unit == "mm":
         return "Millimeters (mm)"
     if unit == "ft":
         return "Feet (ft)"
     if unit == "in":
         return "Inches (in)"
+    if unit == "yd":
+        return "Yards (yd)"
     return unit
 
 
@@ -142,9 +158,11 @@ def short_label(unit):
         "ft_in": "ft-in",
         "project": "project",
         "m": "m",
+        "cm": "cm",
         "mm": "mm",
         "ft": "ft",
         "in": "in",
+        "yd": "yd",
     }.get(unit, unit)
 
 
@@ -153,7 +171,7 @@ def map_forge_unit_type_id(type_id_text):
     text = str(type_id_text or "").lower()
     checks = (
         ("millimeter", "mm"),
-        ("centimeter", "mm"),
+        ("centimeter", "cm"),
         ("feetfractional", "ft_in"),
         ("fractionalinch", "in"),
         ("decimalinch", "in"),
@@ -173,7 +191,7 @@ def map_display_unit_name(display_units):
     checks = (
         ("METERS_CENTIMETERS", "m"),
         ("MILLIMETER", "mm"),
-        ("CENTIMETER", "mm"),
+        ("CENTIMETER", "cm"),
         ("FEET_FRACTIONAL", "ft_in"),
         ("FEETFRACTIONAL", "ft_in"),
         ("FRACTIONAL_INCH", "in"),
@@ -184,6 +202,7 @@ def map_display_unit_name(display_units):
         ("FEET", "ft"),
         ("FOOT", "ft"),
         ("INCH", "in"),
+        ("YARD", "yd"),
     )
     for token, unit in checks:
         if token in name:

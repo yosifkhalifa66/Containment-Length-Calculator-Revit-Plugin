@@ -8,7 +8,7 @@ This keeps the module importable outside Revit.
 from __future__ import absolute_import
 
 MODES = ("selected", "network")
-UNITS = ("m", "mm", "ft", "in", "ft_in", "project")
+UNITS = ("m", "cm", "mm", "ft", "in", "ft_in", "yd", "project")
 THEMES = ("auto", "light", "dark")
 
 DEFAULTS = {

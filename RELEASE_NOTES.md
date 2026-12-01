@@ -11,10 +11,13 @@
 - **Route-aware fitting lengths** — bridging fittings are measured between the ports that actually carry the route; multi-port tees/crosses raise an ambiguity warning instead of silently using the farthest pair.
 - **End-fitting toggle** — include or exclude two-port fittings at the ends of the selected run.
 - **Fitting and design allowances** — percentage adders for fitting lengths and route/grand totals.
-- **Tabbed results window** — Summary, Routes, Elements, Report, and Settings tabs.
+- **Tabbed results window** — Summary, Routes, Elements, Report, Diagnostics, Settings, and About / Help tabs.
+- **Diagnostics tab** — every warning and error in one table with its route, element, code, and message; copy the whole block.
+- **About / Help tab** — version, usage steps, scope rules, units, and calculation methods in one place.
+- **Copy total and copy summary** — one click copies just the total length, or a compact total/horizontal/vertical block, for pasting outside Revit.
 - **Elements tab** — per-element length, horizontal/vertical components, source, status, and notes, filterable by route.
 - **Text report** — copy the full report or save it as a `.txt` file.
-- **Project units and feet-and-inches** — display in project units, m, mm, ft, in, or ft-in.
+- **Project units and more display units** — display in project units, m, cm, mm, ft, in, ft-in, or yd.
 - **Per-element error handling** — a single bad element is recorded with an error status and does not abort the run.
 
 ### Fixed
