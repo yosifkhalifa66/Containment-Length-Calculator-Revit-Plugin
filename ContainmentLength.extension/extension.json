@@ -4,10 +4,11 @@
     "default_enabled": "True",
     "name": "ContainmentLength",
     "description": "Calculate total route length of conduits and cable trays (including fittings) for cable VD and SC calculations.",
-    "author": "Containment Length Calculator Plugin",
-    "author_profile": "",
-    "url": "",
-    "website": "",
+    "author": "Yosif Khalifa",
+    "author_profile": "https://github.com/yosifkhalifa66",
+    "url": "https://github.com/yosifkhalifa66/Containment-Length-Calculator-Revit-Plugin",
+    "website": "https://github.com/yosifkhalifa66/Containment-Length-Calculator-Revit-Plugin",
     "image": "",
-    "assembly": ""
+    "assembly": "",
+    "dependencies": []
 }

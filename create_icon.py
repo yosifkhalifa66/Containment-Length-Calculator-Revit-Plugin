@@ -63,8 +63,14 @@ def create_dark_icon(path, size=32):
     print("Created: " + path)
 
 
-base = r"D:\AI Projects for Git\Containment Length Calculator Plugin\ContainmentLength.extension\Containment.tab\Length Tools.panel\Calculate Length.pushbutton"
+base = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "ContainmentLength.extension",
+    "Containment.tab",
+    "Length Tools.panel",
+    "Calculate Length.pushbutton",
+)
 
 create_icon(os.path.join(base, "icon.png"), 32)
-create_dark_icon(os.path.join(base, "icon_dark.png"), 32)
+create_dark_icon(os.path.join(base, "icon.dark.png"), 32)
 print("Done!")

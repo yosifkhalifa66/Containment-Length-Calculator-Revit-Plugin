@@ -1,17 +1,19 @@
 title: "Calculate\nLength"
 tooltip: >-
   Calculate total route length of selected conduits, cable trays, and fittings.
-  
-  Includes horizontal and vertical breakdown for cable Voltage Drop (VD) 
+
+  Includes horizontal and vertical breakdown for cable Voltage Drop (VD)
   and Short Circuit (SC) calculations.
-  
+
   HOW TO USE:
   1. Select conduits, cable trays, and/or fittings in the model
   2. Click this button
-  3. Connected fittings are auto-detected
-  4. View the length breakdown in the results window
-  
-  Results can be copied to clipboard for use in calculations.
-author: Containment Length Calculator Plugin
-highlight: new
+  3. Connected fittings are auto-detected and grouped into routes
+  4. Review Summary, Routes, Elements, and Report tabs
+
+  Choose selected-route or full-network scope in Settings. Route results can
+  be copied to the clipboard or saved as a text report.
+author: Yosif Khalifa
+help_url: https://github.com/yosifkhalifa66/Containment-Length-Calculator-Revit-Plugin
+min_revit_version: 2020
 context: selection
