@@ -62,9 +62,10 @@ Route labels are numbered in ascending element-id order so repeated runs produce
 1. **Download or clone** this repository
 2. **Run `install.bat`** (double-click it)
 3. The installer will:
+   - Remove any stale copied installation of the extension
    - Find your pyRevit extensions directory automatically
-   - Create a link to the extension
-4. **Restart Revit** — the **Containment** tab will appear in the ribbon
+   - Register the folder with pyRevit or create a link to the extension
+4. **Restart Revit** or use **pyRevit → Reload** — the **Containment** tab will appear in the ribbon
 
 ### Manual Install
 

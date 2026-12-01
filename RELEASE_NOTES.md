@@ -30,6 +30,7 @@
 - Fixed a Revit/IronPython 2.7 startup error caused by `System.Decimal` string constructors; the seven-tab results window now opens normally.
 - Fixed empty-report logging when no routes are found (integer `0` no longer breaks float formatting).
 - Error dialogs now include the full Python traceback so runtime failures are actionable.
+- Installer v1.1.0 now removes stale copied installations before registering or linking, preventing an older version from shadowing the release.
 
 ### Notes
 

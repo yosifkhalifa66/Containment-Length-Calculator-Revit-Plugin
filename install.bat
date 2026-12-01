@@ -7,7 +7,7 @@ setlocal EnableDelayedExpansion
 
 echo.
 echo  ============================================================
-echo   Containment Length Calculator - Installer
+echo   Containment Length Calculator - Installer v1.1.0
 echo  ============================================================
 echo.
 
@@ -27,9 +27,17 @@ if not exist "%EXT_SOURCE%" (
 )
 
 :: -------------------------------------------------------------------
+:: Remove stale v1.0 copied installations so they cannot shadow v1.1
+:: -------------------------------------------------------------------
+echo  [1/3] Removing any previous ContainmentLength.extension install...
+call :remove_existing_extension "%APPDATA%\pyRevit\Extensions\ContainmentLength.extension"
+call :remove_existing_extension "%APPDATA%\pyRevit-Master\extensions\ContainmentLength.extension"
+call :remove_existing_extension "%PROGRAMDATA%\pyRevit\Extensions\ContainmentLength.extension"
+
+:: -------------------------------------------------------------------
 :: Method 1: pyRevit CLI (Official and cleanest method)
 :: -------------------------------------------------------------------
-echo  [1/2] Checking for pyRevit CLI...
+echo  [2/3] Checking for pyRevit CLI...
 
 where pyrevit >nul 2>&1
 if %errorlevel% equ 0 (
@@ -45,7 +53,7 @@ if %errorlevel% equ 0 (
 :: Method 2: Link or copy into pyRevit extensions folder
 :: -------------------------------------------------------------------
 echo.
-echo  [2/2] Linking extension folder...
+echo  [3/3] Linking extension folder...
 
 set "TARGET_DIR="
 
@@ -101,14 +109,26 @@ if %errorlevel% neq 0 (
 :success
 echo.
 echo  ============================================================
-echo   [SUCCESS] Installation complete!
+echo   [SUCCESS] Installation complete - v1.1.0
 echo.
 echo   NEXT STEPS:
-echo   1. Close and restart Autodesk Revit
+echo   1. Close and restart Autodesk Revit, or use pyRevit -^> Reload
 echo   2. Look for the "Containment" tab in the Revit ribbon
 echo   3. Select conduits/trays and click "Calculate Length"
+echo   4. The results window should show seven tabs and v1.1.0
 echo  ============================================================
 echo.
 
 pause
 exit /b 0
+
+:: -------------------------------------------------------------------
+:: Remove an existing extension junction or copied directory
+:: -------------------------------------------------------------------
+:remove_existing_extension
+set "CLEANUP_PATH=%~1"
+if not exist "!CLEANUP_PATH!" goto :eof
+echo        Removing previous install: !CLEANUP_PATH!
+rmdir "!CLEANUP_PATH!" 2>nul
+if exist "!CLEANUP_PATH!" rd /s /q "!CLEANUP_PATH!" 2>nul
+goto :eof
