@@ -27,6 +27,9 @@
 - Straight lengths are read from built-in parameters first, so the tool works in non-English Revit installations.
 - Unknown direction is now reported as a warning and excluded from the horizontal/vertical breakdown instead of being counted as horizontal.
 - Curve length takes priority when the curve and Length parameter disagree.
+- Fixed a Revit/IronPython 2.7 startup error caused by `System.Decimal` string constructors; the seven-tab results window now opens normally.
+- Fixed empty-report logging when no routes are found (integer `0` no longer breaks float formatting).
+- Error dialogs now include the full Python traceback so runtime failures are actionable.
 
 ### Notes
 

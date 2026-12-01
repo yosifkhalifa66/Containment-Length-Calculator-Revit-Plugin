@@ -285,27 +285,27 @@ class Report(object):
 
     @property
     def total_ft(self):
-        return sum(r.total_ft for r in self.routes)
+        return float(sum((r.total_ft for r in self.routes), 0.0))
 
     @property
     def horiz_ft(self):
-        return sum(r.horiz_ft for r in self.routes)
+        return float(sum((r.horiz_ft for r in self.routes), 0.0))
 
     @property
     def vert_ft(self):
-        return sum(r.vert_ft for r in self.routes)
+        return float(sum((r.vert_ft for r in self.routes), 0.0))
 
     @property
     def design_total_ft(self):
-        return sum(r.design_total_ft for r in self.routes)
+        return float(sum((r.design_total_ft for r in self.routes), 0.0))
 
     @property
     def design_horiz_ft(self):
-        return sum(r.design_horiz_ft for r in self.routes)
+        return float(sum((r.design_horiz_ft for r in self.routes), 0.0))
 
     @property
     def design_vert_ft(self):
-        return sum(r.design_vert_ft for r in self.routes)
+        return float(sum((r.design_vert_ft for r in self.routes), 0.0))
 
     @property
     def error_count(self):

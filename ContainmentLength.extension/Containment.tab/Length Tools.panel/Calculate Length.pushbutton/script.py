@@ -21,6 +21,7 @@ __doc__ = (
 # =============================================================================
 import os
 import sys
+import traceback
 
 from pyrevit import revit, script
 
@@ -54,6 +55,20 @@ def _get_logger():
         return script.get_logger()
     except Exception:
         return None
+
+
+def _error_details(context, ex):
+    """Log an exception with its traceback and return dialog text."""
+    try:
+        details = traceback.format_exc().strip()
+    except Exception:
+        details = ""
+    if not details or details == "NoneType: None":
+        details = "{}: {}".format(type(ex).__name__, ex)
+    logger = _get_logger()
+    if logger:
+        logger.error("{}\n{}".format(context, details))
+    return "{}\n\n{}".format(context, details)
 
 
 def _get_config():
@@ -94,11 +109,7 @@ def main():
     try:
         selected_ids = list(uidoc.Selection.GetElementIds())
     except Exception as ex:
-        if logger:
-            logger.error("Could not read selection: {}".format(ex))
-        show_error(
-            "Could not read the current selection.\n\n{}".format(ex)
-        )
+        show_error(_error_details("Could not read the current selection.", ex))
         return
 
     if not selected_ids:
@@ -140,12 +151,7 @@ def main():
     try:
         report = recalculate(options)
     except Exception as ex:
-        if logger:
-            logger.error("Containment calculation failed: {}".format(ex))
-        show_error(
-            "The containment calculation failed.\n\n"
-            "{}\n\nSee the pyRevit log for details.".format(ex)
-        )
+        show_error(_error_details("The containment calculation failed.", ex))
         return
 
     if report.target_selection_count == 0:
@@ -181,12 +187,7 @@ def main():
         )
         dialog.ShowDialog()
     except Exception as ex:
-        if logger:
-            logger.error("Could not open the results window: {}".format(ex))
-        show_error(
-            "Could not open the results window.\n\n"
-            "{}\n\nSee the pyRevit log for details.".format(ex)
-        )
+        show_error(_error_details("Could not open the results window.", ex))
         return
 
     try:
@@ -199,15 +200,7 @@ def run():
     try:
         main()
     except Exception as ex:
-        logger = _get_logger()
-        if logger:
-            logger.error(
-                "Unexpected containment calculator error: {}".format(ex)
-            )
-        show_error(
-            "An unexpected error occurred.\n\n"
-            "{}\n\nSee the pyRevit log for details.".format(ex)
-        )
+        show_error(_error_details("An unexpected error occurred.", ex))
 
 
 if __name__ == "__main__":

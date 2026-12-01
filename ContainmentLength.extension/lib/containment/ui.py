@@ -66,6 +66,19 @@ def _add_column(view, title, width, align_right=False):
     return column
 
 
+def _to_decimal(value):
+    """Build a System.Decimal without relying on string overloads.
+
+    IronPython 2.7 resolves ``Decimal('0.5')`` to the integer-only
+    constructor and raises ``TypeError: expected int, got str``. Passing a
+    float works in both IronPython and CPython.
+    """
+    try:
+        return Decimal(float(value or 0.0))
+    except Exception:
+        return Decimal(0)
+
+
 class CalculatorForm(Form):
     """Tabbed modal results window."""
 
@@ -596,7 +609,7 @@ class CalculatorForm(Form):
         self.fitting_input.DecimalPlaces = 1
         self.fitting_input.Minimum = Decimal(0)
         self.fitting_input.Maximum = Decimal(100)
-        self.fitting_input.Increment = Decimal("0.5")
+        self.fitting_input.Increment = _to_decimal(0.5)
         self.fitting_input.Location = Point(190, 27)
         self.fitting_input.Size = Size(90, 24)
         allow.Controls.Add(self.fitting_input)
@@ -611,7 +624,7 @@ class CalculatorForm(Form):
         self.design_input.DecimalPlaces = 1
         self.design_input.Minimum = Decimal(0)
         self.design_input.Maximum = Decimal(100)
-        self.design_input.Increment = Decimal("0.5")
+        self.design_input.Increment = _to_decimal(0.5)
         self.design_input.Location = Point(190, 63)
         self.design_input.Size = Size(90, 24)
         allow.Controls.Add(self.design_input)
@@ -787,12 +800,12 @@ class CalculatorForm(Form):
             self.end_fittings_check.Checked = bool(
                 self.options.get("include_end_fittings", True)
             )
-            self.fitting_input.Value = Decimal(str(
+            self.fitting_input.Value = _to_decimal(
                 self.options.get("fitting_allowance_pct", 0.0)
-            ))
-            self.design_input.Value = Decimal(str(
+            )
+            self.design_input.Value = _to_decimal(
                 self.options.get("design_allowance_pct", 0.0)
-            ))
+            )
         finally:
             self._syncing = False
 
