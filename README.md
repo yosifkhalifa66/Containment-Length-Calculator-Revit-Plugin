@@ -91,6 +91,7 @@ Run `uninstall.bat` or manually delete `ContainmentLength.extension` from your p
 Containment Length Calculator Plugin/
 ├── install.bat                        # One-click installer
 ├── uninstall.bat                      # Uninstaller
+├── Releases/                          # Distributable release ZIP + checksum
 ├── README.md                          # This file
 ├── RELEASE_NOTES.md                   # Version history
 ├── create_icon.py                     # Icon generator script
