@@ -1,5 +1,11 @@
 # Containment Length Calculator — Release Notes
 
+## v1.1.1 — Settings persistence and copy behavior
+
+- Save the selected display unit before other settings, so a failure in another setting does not prevent the unit from being persisted.
+- Log the specific setting or config-file error if pyRevit cannot save settings.
+- The **Copy Total** button now copies the formatted number without its unit suffix.
+
 ## v1.1.0 — Route-aware results
 
 **Route-aware release** — the calculator now reports each connected containment run separately and gives you control over what counts as a route.

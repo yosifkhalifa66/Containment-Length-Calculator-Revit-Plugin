@@ -5,7 +5,7 @@ A **pyRevit** extension for Autodesk Revit that calculates route lengths of sele
 ![Revit Add-In](https://img.shields.io/badge/Revit-Add--In-blue)
 ![pyRevit](https://img.shields.io/badge/pyRevit-Extension-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
-![Version](https://img.shields.io/badge/Version-1.1.0-brightgreen)
+![Version](https://img.shields.io/badge/Version-1.1.1-brightgreen)
 
 ---
 

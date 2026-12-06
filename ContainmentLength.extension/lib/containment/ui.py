@@ -1145,7 +1145,7 @@ class CalculatorForm(Form):
             )
 
     def _on_copy_total(self, sender, args):
-        text = self._fmt(self.report.total_ft)
+        text = self._fmt_value(self.report.total_ft)
         try:
             Clipboard.SetText(text)
             self._set_status("Total length copied: {}".format(text))

@@ -10,7 +10,7 @@ from __future__ import absolute_import
 
 __title__ = "Calculate\nLength"
 __author__ = "Yosif Khalifa"
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 __doc__ = (
     "Select conduits, cable trays, and/or fittings, "
     "then click to calculate route lengths for VD/SC calculations."
@@ -83,13 +83,27 @@ def _save_options(options):
     config = _get_config()
     if config is None:
         return
+    normalized = containment_settings.normalize(options)
+    logger = _get_logger()
+    errors = []
+    option_names = ["unit"] + [
+        name for name in normalized if name != "unit"
+    ]
+    for name in option_names:
+        try:
+            config.set_option(name, normalized[name])
+        except Exception as ex:
+            errors.append("{}: {}".format(name, ex))
     try:
-        containment_settings.apply_to_config(config, options)
         script.save_config()
-    except Exception:
-        logger = _get_logger()
-        if logger:
-            logger.warning("Could not save containment calculator settings.")
+    except Exception as ex:
+        errors.append("config file: {}".format(ex))
+    if errors and logger:
+        logger.warning(
+            "Could not save containment calculator settings: {}".format(
+                "; ".join(errors)
+            )
+        )
 
 
 def _resolve_project_unit():
