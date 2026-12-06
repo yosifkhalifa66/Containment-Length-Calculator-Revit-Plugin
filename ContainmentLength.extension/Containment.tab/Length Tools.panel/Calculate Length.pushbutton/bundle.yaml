@@ -1,12 +1,12 @@
 title: "Calculate\nLength"
 tooltip: >-
-  Calculate total route length of selected conduits, cable trays, and fittings.
+  Calculate combined route lengths for standard Revit MEP systems and connected custom MEP families.
 
   Includes horizontal and vertical breakdown for cable Voltage Drop (VD)
   and Short Circuit (SC) calculations.
 
   HOW TO USE:
-  1. Select conduits, cable trays, and/or fittings in the model
+  1. Select supported MEP elements and/or fittings in the model
   2. Click this button
   3. Connected fittings are auto-detected and grouped into routes
   4. Review Summary, Routes, Elements, Report, Diagnostics, and About tabs

@@ -1,11 +1,11 @@
 # Containment Length Calculator Plugin
 
-A **pyRevit** extension for Autodesk Revit that calculates route lengths of selected **conduits** and **cable trays** — including their fittings — for cable **Voltage Drop (VD)** and **Short Circuit (SC)** calculations.
+A **pyRevit** extension for Autodesk Revit that calculates combined route lengths across standard MEP systems — conduits, cable trays, pipes, ducts, flex runs, and fittings — for multidisciplinary takeoffs and cable **Voltage Drop (VD)** / **Short Circuit (SC)** calculations. Connected custom MEP families are included when they expose MEP-domain connectors.
 
 ![Revit Add-In](https://img.shields.io/badge/Revit-Add--In-blue)
 ![pyRevit](https://img.shields.io/badge/pyRevit-Extension-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
-![Version](https://img.shields.io/badge/Version-1.1.1-brightgreen)
+![Version](https://img.shields.io/badge/Version-1.2.0-brightgreen)
 
 ---
 
@@ -15,6 +15,9 @@ A **pyRevit** extension for Autodesk Revit that calculates route lengths of sele
 - **Selected route or full network** — count only the selection plus bridging fittings, or follow every connected branch
 - **Horizontal & vertical breakdown** — essential for accurate VD/SC calculations
 - **Route-aware fittings** — bridge fittings use the pair of ports that actually carries the route; tees and crosses raise an ambiguity warning
+- **Multidisciplinary MEP support** — conduit, cable tray, pipe, flex pipe, duct, flex duct, fittings, accessories, and fabrication categories where available
+- **Connected custom MEP families** — custom-category families are included only when they expose MEP-domain connectors
+- **Combined totals with category breakdowns** — overall route lengths include mixed MEP selections, with per-category counts in results and reports
 - **End-fitting option** — optionally include two-port fittings at the ends of the selected run
 - **Fitting and design allowances** — apply a percentage to fitting lengths and/or route totals
 - **Project units, meters, centimeters, millimeters, feet, inches, feet-and-inches, or yards**
@@ -26,7 +29,7 @@ A **pyRevit** extension for Autodesk Revit that calculates route lengths of sele
 
 ## How It Works
 
-1. **Select** conduits, cable trays, and/or fittings in your Revit model
+1. **Select** supported MEP elements and/or fittings in your Revit model
 2. **Click** the **Calculate Length** button in the **Containment** ribbon tab
 3. The plugin builds a connector graph, finds route fittings, and splits the selection into connected routes
 4. **Review** the tabs:
@@ -122,7 +125,7 @@ Containment Length Calculator Plugin/
 
 ### Length Calculation Methods
 
-1. **Location curve** — straight conduits/trays read their geometric curve directly
+1. **Location curve** — straight and flexible MEP curves read their geometry directly
 2. **Built-in length parameters** — `CURVE_ELEM_LENGTH` and related built-in parameters, independent of UI language; a localized `Length` lookup is only a last resort
 3. **Connector distance** — fittings use the connector pair that carries the route
 

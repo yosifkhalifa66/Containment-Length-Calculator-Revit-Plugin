@@ -16,6 +16,12 @@ def info(element_id, category_key, is_fitting, connectors):
         "conduit_fitting": "Conduit Fitting",
         "cable_tray": "Cable Tray",
         "cable_tray_fitting": "Cable Tray Fitting",
+        "pipe": "Pipe",
+        "pipe_fitting": "Pipe Fitting",
+        "flex_pipe": "Flex Pipe",
+        "duct": "Duct",
+        "duct_fitting": "Duct Fitting",
+        "flex_duct": "Flex Duct",
     }[category_key]
     return models.ElementInfo(
         element_id=element_id,
@@ -66,6 +72,25 @@ def straight_result(total, horizontal=None, vertical=0.0,
 
 
 class CalculatorTest(unittest.TestCase):
+    def test_mixed_mep_categories_share_one_combined_total(self):
+        pipe = info(11, "pipe", False, [])
+        flex_duct = info(12, "flex_duct", False, [])
+        report = calculator.calculate(
+            infos={11: pipe, 12: flex_duct},
+            selected_ids={11, 12},
+            length_provider=fixed_provider({
+                11: straight_result(12.0),
+                12: straight_result(8.0),
+            }),
+        )
+
+        self.assertAlmostEqual(report.total_ft, 20.0)
+        self.assertEqual(report.processed_count, 2)
+        self.assertEqual(
+            report.category_counts,
+            [("Flex Duct", 1), ("Pipe", 1)],
+        )
+
     def test_selected_route_and_tee_branch_exclusion(self):
         infos = make_tee_network()
         report = calculator.calculate(

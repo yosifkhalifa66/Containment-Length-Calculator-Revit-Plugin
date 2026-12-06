@@ -1,5 +1,12 @@
 # Containment Length Calculator — Release Notes
 
+## v1.2.0 — Multidisciplinary MEP support
+
+- Calculate combined route totals for conduit, cable tray, pipe, flex pipe, duct, flex duct, fittings, accessories, and fabrication categories available in the active Revit version.
+- Include custom-category families when they expose MEP-domain connectors; unrelated custom elements without MEP connectors remain excluded.
+- Show per-category element counts in summaries and exported route reports.
+- Fix pyRevit settings persistence by using a config section name separate from the extension's `ContainmentLength.extension` section.
+
 ## v1.1.1 — Settings persistence and copy behavior
 
 - Save the selected display unit before other settings, so a failure in another setting does not prevent the unit from being persisted.

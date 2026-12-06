@@ -7,7 +7,7 @@ setlocal EnableDelayedExpansion
 
 echo.
 echo  ============================================================
-echo   Containment Length Calculator - Installer v1.1.1
+echo   Containment Length Calculator - Installer v1.2.0
 echo  ============================================================
 echo.
 
@@ -109,13 +109,13 @@ if %errorlevel% neq 0 (
 :success
 echo.
 echo  ============================================================
-echo   [SUCCESS] Installation complete - v1.1.1
+echo   [SUCCESS] Installation complete - v1.2.0
 echo.
 echo   NEXT STEPS:
 echo   1. Close and restart Autodesk Revit, or use pyRevit -^> Reload
 echo   2. Look for the "Containment" tab in the Revit ribbon
-echo   3. Select conduits/trays and click "Calculate Length"
-echo   4. The results window should show seven tabs and v1.1.1
+echo   3. Select MEP elements and click "Calculate Length"
+echo   4. The results window should show seven tabs and v1.2.0
 echo  ============================================================
 echo.
 

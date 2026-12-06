@@ -13,21 +13,54 @@ from pyrevit import DB
 
 from containment import calculator, graph, models, units
 
-CONDUIT_CAT = int(DB.BuiltInCategory.OST_Conduit)
-CONDUIT_FITTING_CAT = int(DB.BuiltInCategory.OST_ConduitFitting)
-CABLE_TRAY_CAT = int(DB.BuiltInCategory.OST_CableTray)
-CABLE_TRAY_FITTING_CAT = int(DB.BuiltInCategory.OST_CableTrayFitting)
+CATEGORY_DEFINITIONS = (
+    ("OST_Conduit", "conduit", "Conduit", False, True),
+    ("OST_ConduitFitting", "conduit_fitting", "Conduit Fitting", True, False),
+    ("OST_CableTray", "cable_tray", "Cable Tray", False, True),
+    ("OST_CableTrayFitting", "cable_tray_fitting", "Cable Tray Fitting",
+     True, False),
+    ("OST_PipeCurves", "pipe", "Pipe", False, True),
+    ("OST_FlexPipeCurves", "flex_pipe", "Flex Pipe", False, True),
+    ("OST_PipeFitting", "pipe_fitting", "Pipe Fitting", True, False),
+    ("OST_PipeAccessory", "pipe_accessory", "Pipe Accessory", None, None),
+    ("OST_DuctCurves", "duct", "Duct", False, True),
+    ("OST_FlexDuctCurves", "flex_duct", "Flex Duct", False, True),
+    ("OST_DuctFitting", "duct_fitting", "Duct Fitting", True, False),
+    ("OST_DuctAccessory", "duct_accessory", "Duct Accessory", None, None),
+    ("OST_FabricationPipework", "fabrication_pipework",
+     "Fabrication Pipework", None, None),
+    ("OST_FabricationDuctwork", "fabrication_ductwork",
+     "Fabrication Ductwork", None, None),
+    ("OST_FabricationContainment", "fabrication_containment",
+     "Fabrication Containment", None, None),
+)
 
-CATEGORY_INFO = {
-    CONDUIT_CAT: ("conduit", "Conduit", False, True),
-    CONDUIT_FITTING_CAT: ("conduit_fitting", "Conduit Fitting", True, False),
-    CABLE_TRAY_CAT: ("cable_tray", "Cable Tray", False, True),
-    CABLE_TRAY_FITTING_CAT: (
-        "cable_tray_fitting", "Cable Tray Fitting", True, False
-    ),
-}
+
+def _builtin_category_value(name):
+    try:
+        return int(getattr(DB.BuiltInCategory, name))
+    except Exception:
+        return None
+
+
+CATEGORY_INFO = {}
+for _builtin_name, _key, _label, _is_fitting, _is_straight in (
+        CATEGORY_DEFINITIONS):
+    _category_value = _builtin_category_value(_builtin_name)
+    if _category_value is not None:
+        CATEGORY_INFO[_category_value] = (
+            _key, _label, _is_fitting, _is_straight
+        )
 
 TARGET_CATEGORIES = set(CATEGORY_INFO.keys())
+MEP_DOMAINS = tuple(
+    getattr(getattr(DB, "Domain", None), name)
+    for name in (
+        "DomainHvac", "DomainPiping", "DomainCableTrayConduit",
+        "DomainElectrical",
+    )
+    if getattr(getattr(DB, "Domain", None), name, None) is not None
+)
 
 EPSILON = 1e-9
 
@@ -74,7 +107,42 @@ def _category_id(element):
 
 
 def category_info(element):
-    return CATEGORY_INFO.get(_category_id(element))
+    info = CATEGORY_INFO.get(_category_id(element))
+    if info is not None:
+        category_key, category_label, is_fitting, is_straight = info
+        if is_fitting is not None:
+            return info
+        return _connected_category_info(
+            element, category_key, category_label
+        )
+
+    if not _has_mep_connectors(element):
+        return None
+    category = getattr(element, "Category", None)
+    category_label = getattr(category, "Name", None) or "Custom MEP"
+    return _connected_category_info(
+        element, "custom_mep", category_label
+    )
+
+
+def _connected_category_info(element, category_key, category_label):
+    has_length = (
+        _curve_length(element) is not None
+        or _length_from_parameter(element) is not None
+    )
+    return (
+        category_key, category_label, not has_length, has_length
+    )
+
+
+def _has_mep_connectors(element):
+    for connector in get_connectors(element):
+        try:
+            if connector.Domain in MEP_DOMAINS:
+                return True
+        except Exception:
+            continue
+    return False
 
 
 def is_target_element(element):

@@ -7,7 +7,12 @@ from containment import calculator, export, models
 
 
 def straight(element_id, total_ft, category="conduit"):
-    label = "Cable Tray" if category == "cable_tray" else "Conduit"
+    label = {
+        "conduit": "Conduit",
+        "cable_tray": "Cable Tray",
+        "pipe": "Pipe",
+        "flex_duct": "Flex Duct",
+    }.get(category, category)
     return models.ElementInfo(
         element_id=element_id,
         category_key=category,
@@ -47,7 +52,29 @@ class ExportTest(unittest.TestCase):
         self.assertIn("ELEMENT DETAIL", text)
         self.assertIn("WARNINGS & ERRORS", text)
         self.assertIn("10.000 ft", text)
+        self.assertIn("Category breakdown:", text)
+        self.assertIn("Cable Tray: 1", text)
         self.assertIn("(none)", text)
+
+    def test_report_shows_mixed_category_totals(self):
+        infos = {
+            1: straight(1, 0.0, "pipe"),
+            2: straight(2, 0.0, "flex_duct"),
+        }
+        report = calculator.calculate(
+            infos=infos,
+            selected_ids={1, 2},
+            length_provider=lambda unused: models.LengthResult(
+                2.0, 2.0, 0.0, models.SOURCE_CURVE, True
+            ),
+        )
+
+        text = export.report_text(report, unit="ft")
+
+        self.assertIn("Flex Duct: 1", text)
+        self.assertIn("Pipe: 1", text)
+        self.assertIn("Elements: 1 | Categories: 1 Pipe", text)
+        self.assertIn("Elements: 1 | Categories: 1 Flex Duct", text)
 
     def test_report_lists_each_route(self):
         text = export.report_text(make_report(), unit="ft")

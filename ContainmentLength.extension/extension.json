@@ -3,7 +3,7 @@
     "builtin": "False",
     "default_enabled": "True",
     "name": "ContainmentLength",
-    "description": "Calculate total route length of conduits and cable trays (including fittings) for cable VD and SC calculations.",
+    "description": "Calculate combined route lengths across Revit MEP systems, including conduit, cable tray, pipe, duct, flex, fittings, and connected custom MEP families.",
     "author": "Yosif Khalifa",
     "author_profile": "https://github.com/yosifkhalifa66",
     "url": "https://github.com/yosifkhalifa66/Containment-Length-Calculator-Revit-Plugin",

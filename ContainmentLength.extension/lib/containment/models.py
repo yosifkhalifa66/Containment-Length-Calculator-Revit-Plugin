@@ -16,6 +16,14 @@ SOURCE_CONNECTORS = "Connectors"
 SOURCE_NONE = "None"
 
 
+def _category_counts(elements):
+    counts = {}
+    for element in elements:
+        label = element.category_label or element.category_key
+        counts[label] = counts.get(label, 0) + 1
+    return sorted(counts.items(), key=lambda item: item[0].lower())
+
+
 class WarningRecord(object):
     """A warning or error tied to an element, route, or the whole report."""
 
@@ -195,6 +203,10 @@ class RouteRecord(object):
     def add_element(self, element):
         self.elements.append(element)
 
+    @property
+    def category_counts(self):
+        return _category_counts(self.elements)
+
     def finalize(self, design_allowance_pct=0.0):
         self.elements.sort(key=lambda e: e.element_id)
         self.element_ids = [e.element_id for e in self.elements]
@@ -244,6 +256,7 @@ class RouteRecord(object):
             "design_vert_ft": self.design_vert_ft,
             "conduit_count": self.conduit_count,
             "cable_tray_count": self.cable_tray_count,
+            "category_counts": dict(self.category_counts),
             "selected_fitting_count": self.selected_fitting_count,
             "auto_fitting_count": self.auto_fitting_count,
             "status": self.status,
@@ -326,6 +339,10 @@ class Report(object):
         return sum(
             1 for e in self.elements if e.category_key == "cable_tray"
         )
+
+    @property
+    def category_counts(self):
+        return _category_counts(self.elements)
 
     @property
     def selected_fitting_count(self):

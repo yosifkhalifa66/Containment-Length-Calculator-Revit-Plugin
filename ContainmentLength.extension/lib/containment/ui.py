@@ -884,10 +884,19 @@ class CalculatorForm(Form):
         self.warning_box.Text = export.warnings_text(self.report)
 
         notes = []
+        if self.report.category_counts:
+            notes.append(
+                "Combined totals include: {}.".format(
+                    ", ".join(
+                        "{} {}".format(count, category)
+                        for category, count in self.report.category_counts
+                    )
+                )
+            )
         if self.report.skipped_count:
             notes.append(
-                "{} selected element(s) were not conduits, cable trays, or "
-                "fittings and were skipped.".format(self.report.skipped_count)
+                "{} selected element(s) were not supported MEP elements and "
+                "were skipped.".format(self.report.skipped_count)
             )
         if self.report.mode == "selected":
             notes.append(

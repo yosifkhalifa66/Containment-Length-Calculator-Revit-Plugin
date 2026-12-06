@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Calculate total route length of selected conduits, cable trays, and fittings.
+"""Calculate combined route lengths for selected Revit MEP elements.
 
 This is the pyRevit entry point. The calculation engine and tabbed results
 window live in the extension's lib/containment package so the core logic can
@@ -10,9 +10,9 @@ from __future__ import absolute_import
 
 __title__ = "Calculate\nLength"
 __author__ = "Yosif Khalifa"
-__version__ = "1.1.1"
+__version__ = "1.2.0"
 __doc__ = (
-    "Select conduits, cable trays, and/or fittings, "
+    "Select supported MEP elements and/or fittings, "
     "then click to calculate route lengths for VD/SC calculations."
 )
 
@@ -43,7 +43,8 @@ from containment.ui_helpers import show_error, show_warning
 doc = revit.doc
 uidoc = revit.uidoc
 
-CONFIG_SECTION = "ContainmentLength"
+# Avoid the extension's "ContainmentLength.extension" section namespace.
+CONFIG_SECTION = "ContainmentLengthCalculator"
 
 
 # =============================================================================
@@ -129,7 +130,7 @@ def main():
     if not selected_ids:
         show_warning(
             "No elements selected!\n\n"
-            "Select conduits, cable trays, and/or their fittings in the "
+            "Select supported MEP elements and/or their fittings in the "
             "model view, then run this tool again."
         )
         return
@@ -170,7 +171,7 @@ def main():
 
     if report.target_selection_count == 0:
         show_warning(
-            "None of the selected elements are conduits, cable trays, "
+            "None of the selected elements are supported MEP elements "
             "or their fittings.\n\n"
             "Select the correct elements and try again."
         )

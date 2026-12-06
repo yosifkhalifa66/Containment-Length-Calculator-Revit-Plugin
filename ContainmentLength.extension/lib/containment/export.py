@@ -56,8 +56,12 @@ def report_text(report, unit="m", precision=None):
     add("")
     add("Routes:             {}".format(report.route_count))
     add("Elements processed: {}".format(report.processed_count))
-    add("  Conduits:         {}".format(report.conduit_count))
-    add("  Cable trays:      {}".format(report.cable_tray_count))
+    add("Category breakdown:")
+    if report.category_counts:
+        for category, count in report.category_counts:
+            add("  {}: {}".format(category, count))
+    else:
+        add("  (none)")
     add("  Fittings:         {} (selected {}, auto {})".format(
         report.fitting_count,
         report.selected_fitting_count,
@@ -93,14 +97,18 @@ def report_text(report, unit="m", precision=None):
             route.label,
             units.format_length(route.total_ft, unit, precision),
         ))
-        add(
-            "  Elements: {} | Conduit: {} | Tray: {} | Fittings: {}".format(
-                len(route.elements),
-                route.conduit_count,
-                route.cable_tray_count,
-                route.selected_fitting_count + route.auto_fitting_count,
-            )
-        )
+        add("  Elements: {} | Categories: {}".format(
+            len(route.elements),
+            ", ".join(
+                "{} {}".format(count, category)
+                for category, count in route.category_counts
+            ) or "none",
+        ))
+        add("  Fittings: {} (selected {}, auto {})".format(
+            route.selected_fitting_count + route.auto_fitting_count,
+            route.selected_fitting_count,
+            route.auto_fitting_count,
+        ))
         add("  Horizontal: {} | Vertical: {}".format(
             units.format_length(route.horiz_ft, unit, precision),
             units.format_length(route.vert_ft, unit, precision),
@@ -215,12 +223,13 @@ def about_text():
         LINE,
         "",
         "WHAT IT DOES",
-        "Calculates route lengths for selected conduits, cable trays, and",
-        "their fittings, with horizontal and vertical breakdowns for cable",
-        "voltage-drop and short-circuit calculations.",
+        "Calculates combined route lengths for standard Revit MEP systems,",
+        "including conduit, cable tray, pipe, duct, flex, and fittings.",
+        "Connected custom MEP families are included when they expose MEP",
+        "connectors. Horizontal and vertical breakdowns are also reported.",
         "",
         "HOW TO USE",
-        "1. Select conduits, cable trays, and/or fittings in the model.",
+        "1. Select supported MEP elements and/or fittings in the model.",
         "2. Run Calculate Length from the Containment ribbon tab.",
         "3. Review the Summary, Routes, Elements, Report, and Diagnostics",
         "   tabs; Settings and About / Help hold the options and reference.",
@@ -237,7 +246,7 @@ def about_text():
         "feet (ft), inches (in), feet-and-inches (ft-in), and yards (yd).",
         "",
         "CALCULATION METHODS",
-        "- Location curve for straight containment.",
+        "- Location curves for straight and flexible MEP elements.",
         "- Built-in length parameters, independent of UI language.",
         "- Connector distances for fittings, using the route port pair.",
         "",
@@ -258,8 +267,12 @@ def route_details_text(route, unit="m", precision=None, mode="selected"):
         "=" * 48,
         "Status:     {}".format(route.status),
         "Elements:   {}".format(len(route.elements)),
-        "Conduits:   {}".format(route.conduit_count),
-        "Trays:      {}".format(route.cable_tray_count),
+        "Categories: {}".format(
+            ", ".join(
+                "{} {}".format(count, category)
+                for category, count in route.category_counts
+            ) or "none"
+        ),
         "Fittings:   {} selected, {} auto-added".format(
             route.selected_fitting_count, route.auto_fitting_count
         ),
